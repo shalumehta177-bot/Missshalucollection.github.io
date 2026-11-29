@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f6fa;
+}
+
+header{
+background:#131921;
+color:white;
+padding:15px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+}
+
+.search-box{
+width:50%;
+}
+
+.search-box input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:5px;
+}
+
+.cart{
+cursor:pointer;
+font-size:18px;
+}
+
+.hero{
+height:350px;
+background:linear-gradient(
+135deg,
+#0f2027,
+#203a43,
+#2c5364
+);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.categories{
+padding:30px 5%;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.category{
+background:white;
+padding:15px 25px;
+border-radius:30px;
+cursor:pointer;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.products{
+padding:30px 5%;
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.product{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.product:hover{
+transform:translateY(-5px);
+}
+
+.product img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.product-content{
+padding:15px;
+}
+
+.product h3{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.price{
+font-size:22px;
+font-weight:700;
+color:#e67e22;
+margin-bottom:10px;
+}
+
+button{
+background:#ff9900;
+border:none;
+padding:12px;
+width:100%;
+border-radius:6px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e68a00;
+}
+
+.cart-panel{
+position:fixed;
+right:20px;
+bottom:20px;
+background:white;
+width:330px;
+max-height:500px;
+overflow:auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+.cart-title{
+font-size:22px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.cart-item{
+margin-bottom:12px;
+display:flex;
+justify-content:space-between;
+}
+
+.total{
+font-size:22px;
+font-weight:bold;
+margin-top:15px;
+}
+
+.whatsapp-btn{
+display:block;
+background:#25d366;
+text-align:center;
+padding:12px;
+margin-top:15px;
+border-radius:8px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+footer{
+background:#131921;
+color:white;
+padding:30px;
+text-align:center;
+margin-top:30px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="logo">ShopEase</div>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search Products...">
+</div>
+
+<div class="cart">
+🛒 Cart (<span id="cartCount">0</span>)
+</div>
+
+</header>
+
+<section class="hero">
+<div>
+<h1>Modern Online Store</h1>
+<p>Latest Products at the Best Prices</p>
+</div>
+</section>
+
+<div class="categories">
+<div class="category">Electronics</div>
+<div class="category">Fashion</div>
+<div class="category">Shoes</div>
+<div class="category">Watches</div>
+<div class="category">Accessories</div>
+</div>
+
+<section class="products" id="productContainer">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600">
+<div class="product-content">
+<h3>Smartphone Pro</h3>
+<div class="price">₹24,999</div>
+<button onclick="addToCart('Smartphone Pro',24999)">
+Add To Cart
+</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600">
+<div class="product-content">
+<h3>Luxury Watch</h3>
+<div class="price">₹4,999</div>
+<button onclick="addToCart('Luxury Watch',4999)">
+Add To Cart
+</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600">
+<div class="product-content">
+<h3>Running Shoes</h3>
+<div class="price">₹2,499</div>
+<button onclick="addToCart('Running Shoes',2499)">
+Add To Cart
+</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600">
+<div class="product-content">
+<h3>Wireless Headphones</h3>
+<div class="price">₹1,999</div>
+<button onclick="addToCart('Headphones',1999)">
+Add To Cart
+</button>
+</div>
+</div>
+
+</section>
+
+<div class="cart-panel">
+
+<div class="cart-title">Shopping Cart</div>
+
+<div id="cartItems"></div>
+
+<div class="total">
+Total: ₹<span id="cartTotal">0</span>
+</div>
+
+<a class="whatsapp-btn"
+id="whatsappBtn"
+target="_blank">
+Order on WhatsApp
+</a>
+
+</div>
+
+<footer>
+© 2026 ShopEase. All Rights Reserved.
+</footer>
+
+<script>
+
+let cart=[];
+let total=0;
+
+function addToCart(name,price){
+
+cart.push({name,price});
+total+=price;
+
+document.getElementById('cartCount').innerText=cart.length;
+document.getElementById('cartTotal').innerText=total;
+
+renderCart();
+}
+
+function renderCart(){
+
+let html='';
+
+cart.forEach(item=>{
+html+=`
+<div class="cart-item">
+<span>${item.name}</span>
+<span>₹${item.price}</span>
+</div>
+`;
+});
+
+document.getElementById('cartItems').innerHTML=html;
+
+let message="Hello, I want to order:%0A";
+
+cart.forEach(item=>{
+message += item.name+" - ₹"+item.price+"%0A";
+});
+
+message += "%0ATotal ₹"+total;
+
+document.getElementById('whatsappBtn').href=
+"https://wa.me/919999999999?text="+message;
+
+}
+
+document.getElementById('searchInput')
+.addEventListener('keyup', function(){
+
+let value=this.value.toLowerCase();
+
+let products=
+document.querySelectorAll('.product');
+
+products.forEach(product=>{
+
+let name=
+product.querySelector('h3')
+.textContent.toLowerCase();
+
+if(name.includes(value)){
+product.style.display='block';
+}else{
+product.style.display='none';
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
