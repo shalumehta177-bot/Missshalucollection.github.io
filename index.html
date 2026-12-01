@@ -390,7 +390,6 @@ import {
   collection,
   getDocs
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyDdadI3QK41eQ6NtBFxY4B1x9neRW0qXyk",
   authDomain: "missshalucollection-c721a.firebaseapp.com",
@@ -445,7 +444,9 @@ async function loadProducts() {
   document.getElementById("products").innerHTML = html;
 }
 
-loadProducts();
+loadProducts().catch(error => {
+  console.error("Firestore Error:", error);
+});
 
 </script>
 
