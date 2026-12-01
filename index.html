@@ -287,110 +287,7 @@ margin-top:30px;
 <div class="category">Accessories</div>
 </div>
 
-<section class="products" id="productContainer">
-
-<div class="product">
-<img src="images/saree1.jpg">
-<div class="product-content">
-<h3>Banarasi Silk Saree</h3>
-<div class="price">₹1499</div>
-<button>Add To Cart</button>
-</div>
-</div>
-
-<div class="product">
-<img src="images/kurti1.jpg">
-<div class="product-content">
-<h3>Designer Kurti</h3>
-<div class="price">₹899</div>
-<button>Add To Cart</button>
-</div>
-</div>
-
-<div class="product">
-<img src="images/gown1.jpg">
-
-<div class="product-content">
-
-<h3>Designer Party Gown</h3>
-
-<div class="price">₹2499</div>
-
-<select>
-<option>S</option>
-<option>M</option>
-<option>L</option>
-<option>XL</option>
-<option>XXL</option>
-<option>XXXL</option>
-</select>
-
-<button onclick="addToCart('Designer Party Gown',2499)">
-Add To Cart
-</button>
-
-</div>
-</div>
-
-<div class="product">
-<img src="images/kurti-set1.jpg">
-
-<div class="product-content">
-
-<h3>Premium Kurti Set</h3>
-
-<div class="price">₹1299</div>
-
-<select>
-<option>S</option>
-<option>M</option>
-<option>L</option>
-<option>XL</option>
-<option>XXL</option>
-<option>XXXL</option>
-</select>
-
-<button onclick="addToCart('Premium Kurti Set',1299)">
-Add To Cart
-</button>
-
-</div>
-</div>
-
-<div class="product">
-<img src="images/plazo-set1.jpg">
-
-<div class="product-content">
-
-<h3>Stylish Plazo Set</h3>
-
-<div class="price">₹1499</div>
-
-<select>
-<option>S</option>
-<option>M</option>
-<option>L</option>
-<option>XL</option>
-<option>XXL</option>
-<option>XXXL</option>
-</select>
-
-<button onclick="addToCart('Stylish Plazo Set',1499)">
-Add To Cart
-</button>
-
-</div>
-</div>
-
-<div class="product">
-<img src="images/lehenga1.jpg">
-<div class="product-content">
-<h3>Wedding Lehenga</h3>
-<div class="price">₹2999</div>
-<button>Add To Cart</button>
-</div>
-</div>
-
+<section class="products" id="products">
 
 </section>
 
@@ -488,6 +385,12 @@ product.style.display='none';
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyDdadI3QK41eQ6NtBFxY4B1x9neRW0qXyk",
   authDomain: "missshalucollection-c721a.firebaseapp.com",
@@ -499,8 +402,51 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-console.log("Firebase Connected Successfully");
+async function loadProducts() {
+
+  const querySnapshot =
+  await getDocs(collection(db,"products"));
+
+  let html = "";
+
+  querySnapshot.forEach((doc)=>{
+
+    const p = doc.data();
+
+    html += `
+
+      <div class="product">
+
+        <img src="${p.image}" alt="${p.Name}">
+
+        <div class="product-content">
+
+          <h3>${p.Name}</h3>
+
+          <div class="price">
+          ₹${p.price}
+          </div>
+
+          <p>${p.description}</p>
+
+          <button>
+          View Product
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+  });
+
+  document.getElementById("products").innerHTML = html;
+}
+
+loadProducts();
+
 </script>
 
 </body>
