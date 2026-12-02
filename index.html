@@ -1,706 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miss Shalu Collection</title>
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-:root {
-  --pink: #b87580;
-  --dark: #302427;
-  --cream: #faf5f1;
-  --light: #fffaf8;
-  --border: #eadbd7;
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  color: var(--dark);
-  background: white;
+
+body{
+background:#f5f6fa;
+}
+
+header{
+background:
+linear-gradient(
+90deg,
+#ffb6c1,
+#ffd966,
+#fff0f5
+);
+color:#6d214f;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
-
-button, input, textarea, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
+color:white+pink;
+padding:15px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+.logo{
+font-size:26px;
+font-weight:700;
+}
+
+.search-box{
+width:50%;
 }
 
-.topbar {
-  text-align: center;
-  background: var(--dark);
-  color: white;
-  padding: 10px;
-  font-size: 12px;
-  letter-spacing: 1px;
+.search-box input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:5px;
 }
 
-.navbar {
-  height: auto;
-  min-height: 82px;
-  padding: 16px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  background: white;
+.cart{
+cursor:pointer;
+font-size:18px;
 }
 
-.logo, footer h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 32px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
+.hero{
+position:relative;
+padding:130px 20px;
+text-align:center;
+overflow:hidden;
 
-.logo span, footer h2 span {
-  color: var(--pink);
-}
+background:
+linear-gradient(
+135deg,
+#ffffff 0%,
+#ffe5ec 20%,
+#ffd6f5 45%,
+#e3f2fd 75%,
+#ffffff 100%
+);
 
-.navbar nav {
-  display: flex;
-  gap: 26px;
-  font-size: 14px;
+color:#8e2456;
 }
 
-.navbar nav a:hover {
-  color: var(--pink);
-}
+.hero::before{
+content:"";
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
 
-.header-actions {
-  display: flex;
-  gap: 8px;
-}
+width:450px;
+height:450px;
 
-.search, .admin-link {
-  border: 1px solid var(--border);
-  padding: 10px 12px;
-  border-radius: 4px;
-  min-width: 100px;
-}
+bbackground:url('images/1795950622115.jpeg');
+background-repeat:no-repeat;
+background-position:center;
+background-size:contain;
 
-.admin-link {
-  background: var(--pink);
-  color: white;
-  border: 0;
+opacity:0.10;
+pointer-events:none;
 }
 
-.hero {
-  height: 570px;
-  min-height: 400px;
-  background-size: cover;
-  background-position: center 35%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 7%;
-  transition: background-image .5s ease;
+.hero h1{
+font-size:76px;
+font-weight:700;
+letter-spacing:5px;
+color:#8a2045;
+margin-bottom:20px;
+text-shadow:0 2px 10px rgba(255,255,255,0.9);
+position:relative;
+z-index:2;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(20,12,15,.62), rgba(20,12,15,.05));
+.hero p{
+font-size:24px;
+font-weight:500;
+color:#4e4e6a;
+position:relative;
+z-index:2;
 }
 
-.hero-content {
-  color: white;
-  position: relative;
-  max-width: 550px;
+.hero h1{
+font-size:48px;
 }
 
-.hero-content p, .section-heading > p {
-  letter-spacing: 3px;
-  font-size: 12px;
-  margin-bottom: 15px;
+.categories{
+padding:30px 5%;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+justify-content:center;
 }
 
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.15;
-  margin-bottom: 15px;
+.category{
+background:white;
+padding:15px 25px;
+border-radius:30px;
+cursor:pointer;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
 }
 
-.hero h3 {
-  font-weight: 400;
-  margin-bottom: 30px;
+.products{
+padding:30px 5%;
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
 }
 
-.shop-btn {
-  display: inline-block;
-  background: var(--pink);
-  color: white;
-  padding: 14px 26px;
-  border: 0;
-  letter-spacing: 1px;
-  font-size: 12px;
-  font-weight: bold;
-  transition: .3s;
+.product{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.3s;
 }
 
-.shop-btn:hover {
-  background: var(--dark);
+.product:hover{
+transform:translateY(-5px);
 }
 
-.dots {
-  position: absolute;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 12px;
+.product img{
+width:100%;
+height:220px;
+object-fit:cover;
 }
 
-.dot {
-  width: 11px;
-  height: 11px;
-  border: 1px solid white;
-  border-radius: 50%;
-  background: transparent;
+.product-content{
+padding:15px;
 }
 
-.dot.active {
-  background: white;
+.product h3{
+font-size:18px;
+margin-bottom:10px;
 }
 
-.section {
-  padding: 75px 7%;
+.price{
+font-size:22px;
+font-weight:700;
+color:#e67e22;
+margin-bottom:10px;
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 35px;
+button{
+background:#ff9900;
+border:none;
+padding:12px;
+width:100%;
+border-radius:6px;
+color:white;
+font-size:16px;
+cursor:pointer;
 }
 
-.section-heading > p {
-  color: var(--pink);
+button:hover{
+background:#e68a00;
 }
 
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(27px, 4vw, 39px);
+.cart-panel{
+position:fixed;
+right:20px;
+bottom:20px;
+background:white;
+width:330px;
+max-height:500px;
+overflow:auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
 }
 
-.category-list {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 65px;
+.cart-title{
+font-size:22px;
+font-weight:700;
+margin-bottom:10px;
 }
 
-.category-btn {
-  background: white;
-  border: 1px solid var(--border);
-  padding: 12px 24px;
-  border-radius: 30px;
-  transition: .3s;
+.cart-item{
+margin-bottom:12px;
+display:flex;
+justify-content:space-between;
 }
 
-.category-btn:hover, .active-cat {
-  background: var(--pink);
-  color: white;
-  border-color: var(--pink);
+.total{
+font-size:22px;
+font-weight:bold;
+margin-top:15px;
 }
 
-.product-heading {
-  margin-bottom: 35px;
+.whatsapp-btn{
+display:block;
+background:#25d366;
+text-align:center;
+padding:12px;
+margin-top:15px;
+border-radius:8px;
+color:white;
+text-decoration:none;
+font-weight:bold;
 }
 
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
+footer{
+background:#131921;
+color:white;
+padding:30px;
+text-align:center;
+margin-top:30px;
 }
 
-.product-card {
-  min-width: 0;
-}
+</style>
+</head>
+<body>
 
-.product-image {
-  height: 340px;
-  background: var(--cream);
-  overflow: hidden;
-  position: relative;
-}
+<header>
 
-.product-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .5s;
-}
+<div class="logo">🌸 Miss Shalu Collection (SR)</div>
 
-.product-card:hover .product-image img {
-  transform: scale(1.06);
-}
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search Products...">
+</div>
 
-.new-tag {
-  position: absolute;
-  top: 13px;
-  left: 12px;
-  background: white;
-  padding: 7px 10px;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
+<div class="cart">
+🛒 Cart (<span id="cartCount">0</span>)
+</div>
 
-.quick-view {
-  position: absolute;
-  bottom: 12px;
-  left: 10%;
-  width: 80%;
-  padding: 12px;
-  background: white;
-  border: 0;
-  opacity: 0;
-  transition: .3s;
-}
+</header>
 
-.product-card:hover .quick-view {
-  opacity: 1;
-}
+<section class="hero">
 
-.product-info {
-  padding: 15px 3px;
-}
+<h1>MISSSHALU</h1>
 
-.product-info p {
-  font-size: 12px;
-  color: var(--pink);
-  margin-bottom: 7px;
-}
+<p>
+|| हर पहनावा में भारतीय संस्कृति ||
+</p>
 
-.product-info h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 19px;
-  margin-bottom: 10px;
-}
+</section>
 
-.product-info strong {
-  display: block;
-  font-size: 16px;
-}
 
-.view-btn {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--pink);
-  margin-top: 14px;
-  padding-bottom: 5px;
-  font-size: 11px;
-}
+<div class="categories">
+<div class="category">Sarees</div>
+<div class="category">Kurtis</div>
+<div class="category">Lehengas</div>
+<div class="category">Western Wear</div>
+<div class="category">Accessories</div>
+</div>
 
-.delete-btn {
-  display: block;
-  background: #a33;
-  color: white;
-  border: 0;
-  padding: 8px 12px;
-  margin-bottom: 15px;
-}
+<section class="products" id="products">
 
-.empty {
-  text-align: center;
-  padding: 30px;
-}
+</section>
 
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.65);
-  z-index: 100;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  overflow-y: auto;
-}
+<div class="cart-panel">
 
-.product-modal {
-  background: white;
-  width: 900px;
-  max-width: 100%;
-  max-height: 95vh;
-  overflow-y: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  padding: 30px;
-  position: relative;
-}
+<div class="cart-title">Shopping Cart</div>
 
-.close {
-  position: absolute;
-  right: 15px;
-  top: 10px;
-  font-size: 30px;
-  border: 0;
-  background: transparent;
-  z-index: 2;
-}
+<div id="cartItems"></div>
 
-.main-product-image {
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
-  background: var(--cream);
-}
+<div class="total">
+Total: ₹<span id="cartTotal">0</span>
+</div>
 
-.thumbnail-list {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-  flex-wrap: wrap;
-}
+<a class="whatsapp-btn"
+id="whatsappBtn"
+target="_blank">
+Order on WhatsApp
+</a>
 
-.thumbnail-list img {
-  width: 65px;
-  height: 75px;
-  object-fit: cover;
-}
+</div>
 
-.thumbnail-list button {
-  background: white;
-  border: 1px solid var(--border);
-}
+<footer>
+© 2026 Miss Shalu Collection. All Rights Reserved.
+</footer>
 
-.photo-hint {
-  color: #777;
-  font-size: 11px;
-  margin-top: 8px;
-}
+<script>
 
-.modal-details {
-  padding: 25px 0;
-}
+let cart=[];
+let total=0;
 
-.eyebrow {
-  color: var(--pink);
-  letter-spacing: 2px;
-  font-size: 12px;
-}
+function addToCart(name,price){
 
-.modal-details h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 29px;
-  margin: 12px 0;
-}
+cart.push({name,price});
+total+=price;
 
-.modal-details h3 {
-  color: var(--pink);
-  margin-bottom: 20px;
-}
+document.getElementById('cartCount').innerText=cart.length;
+document.getElementById('cartTotal').innerText=total;
 
-.modal-details > p {
-  margin-bottom: 20px;
+renderCart();
 }
 
-.modal-details label {
-  display: block;
-  margin: 20px 0 10px;
-  font-weight: bold;
-  font-size: 13px;
-}
+function renderCart(){
 
-.option-list {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+let html='';
 
-.option {
-  background: white;
-  border: 1px solid var(--border);
-  padding: 9px 15px;
-}
+cart.forEach(item=>{
+html+=`
+<div class="cart-item">
+<span>${item.name}</span>
+<span>₹${item.price}</span>
+</div>
+`;
+});
 
-.option.selected {
-  background: var(--pink);
-  color: white;
-  border-color: var(--pink);
-}
+document.getElementById('cartItems').innerHTML=html;
 
-.selection {
-  font-size: 12px;
-  margin-top: 15px;
-}
+let message="Hello, I want to order:%0A";
 
-.share-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
+cart.forEach(item=>{
+message += item.name+" - ₹"+item.price+"%0A";
+});
 
-.share-buttons button {
-  padding: 10px;
-  border: 1px solid var(--border);
-  background: var(--light);
-  font-size: 12px;
-}
+message += "%0ATotal ₹"+total;
 
-.reviews {
-  background: var(--cream);
-}
+document.getElementById('whatsappBtn').href=
+"https://wa.me/+919693683864?text="+message;
 
-.review-form, .admin-login {
-  max-width: 550px;
-  background: white;
-  margin: 0 auto 40px;
-  padding: 30px;
-  box-shadow: 0 5px 25px rgba(0,0,0,.04);
 }
 
-.review-form h3, .admin-login h3 {
-  font-family: 'Playfair Display', serif;
-  margin-bottom: 20px;
-}
+document.getElementById('searchInput')
+.addEventListener('keyup', function(){
 
-.review-form input, .review-form textarea,
-.admin-login input, .admin-form input,
-.admin-form select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid var(--border);
-  margin-bottom: 15px;
-  background: white;
-}
+let value=this.value.toLowerCase();
 
-.review-form textarea {
-  min-height: 110px;
-  resize: vertical;
-}
+let products=
+document.querySelectorAll('.product');
 
-.emoji-options {
-  display: flex;
-  gap: 10px;
-  margin: 10px 0 18px;
-}
+products.forEach(product=>{
 
-.emoji-options button {
-  font-size: 23px;
-  border: 1px solid transparent;
-  background: white;
-  padding: 5px;
-}
+let name=
+product.querySelector('h3')
+.textContent.toLowerCase();
 
-.emoji-options .chosen-emoji {
-  border-color: var(--pink);
-  border-radius: 5px;
+if(name.includes(value)){
+product.style.display='block';
+}else{
+product.style.display='none';
 }
 
-.review-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
+});
 
-.review-card {
-  background: white;
-  padding: 25px;
-  text-align: center;
-}
+});
 
-.review-emoji {
-  font-size: 35px;
-  margin-bottom: 10px;
-}
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 
-.review-card p {
-  margin: 12px 0;
-  color: #666;
-}
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDdadI3QK41eQ6NtBFxY4B1x9neRW0qXyk",
+  authDomain: "missshalucollection-c721a.firebaseapp.com",
+  projectId: "missshalucollection-c721a",
+  storageBucket: "missshalucollection-c721a.firebasestorage.app",
+  messagingSenderId: "356688223416",
+  appId: "1:356688223416:web:9644a82d63ebf6d4ab284d",
+  measurementId: "G-S28YMHD2F9"
+};
 
-.review-card span {
-  color: #d39b48;
-}
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-.admin-section {
-  background: white;
-}
+async function loadProducts() {
 
-.admin-login {
-  text-align: center;
-}
+  const querySnapshot =
+  await getDocs(collection(db,"products"));
 
-.admin-login p {
-  color: #777;
-  font-size: 12px;
-  margin-top: 15px;
-}
+  let html = "";
 
-.admin-dashboard {
-  max-width: 750px;
-  margin: auto;
-  padding: 25px;
-  border: 1px solid var(--border);
-}
+  querySnapshot.forEach((doc)=>{
 
-.dashboard-top {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
+    const p = doc.data();
 
-.dashboard-top button, .manage-row button {
-  border: 0;
-  padding: 9px 15px;
-  background: var(--dark);
-  color: white;
-}
+    html += `
 
-.admin-dashboard > p {
-  margin-bottom: 10px;
-}
+      <div class="product">
 
-.admin-form {
-  background: var(--cream);
-  padding: 25px;
-  margin: 25px 0;
-}
+        <img src="${p.image}" alt="${p.Name}">
 
-.admin-form h3 {
-  margin-bottom: 20px;
-}
+        <div class="product-content">
 
-.manage-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-}
+          <h3>${p.Name}</h3>
 
-.manage-row span {
-  overflow-wrap: anywhere;
-}
+          <div class="price">
+          ₹${p.Price}
+          </div>
 
-footer {
-  background: var(--dark);
-  color: white;
-  text-align: center;
-  padding: 50px 20px 20px;
-}
+          <p>${p.description}</p>
 
-footer p {
-  margin: 15px 0;
-  color: #ddd;
-}
+          <button>
+          View Product
+          </button>
 
-footer > a {
-  display: inline-block;
-  background: #268b59;
-  padding: 12px 22px;
-  margin: 10px;
-  border-radius: 3px;
-}
+        </div>
 
-.footer-bottom {
-  border-top: 1px solid #51454a;
-  margin-top: 35px;
-  padding-top: 20px;
-  font-size: 12px;
-  color: #ccc;
-}
+      </div>
 
-@media (max-width: 950px) {
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+    `;
+  });
 
-  .navbar nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-  }
+  document.getElementById("products").innerHTML = html;
 }
-
-@media (max-width: 600px) {
-  .navbar {
-    justify-content: center;
-  }
-
-  .navbar nav {
-    gap: 15px;
-    font-size: 12px;
-  }
-
-  .header-actions {
-    width: 100%;
-  }
 
-  .search {
-    flex: 1;
-  }
+loadProducts().catch(error => {
+  console.error("Firestore Error:", error);
+});
 
-  .hero {
-    height: 470px;
-    background-position: center;
-  }
+</script>
 
-  .section {
-    padding: 50px 5%;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .product-image {
-    height: 230px;
-  }
-
-  .product-info h3 {
-    font-size: 16px;
-  }
-
-  .quick-view {
-    opacity: 1;
-    font-size: 11px;
-  }
-
-  .product-modal {
-    grid-template-columns: 1fr;
-    padding: 20px;
-    gap: 10px;
-  }
-
-  .main-product-image {
-    height: 300px;
-  }
-
-  .modal-details {
-    padding-top: 10px;
-  }
-
-  .review-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .review-form {
-    padding: 20px;
-  }
-
-  .category-btn {
-    padding: 10px 15px;
-    font-size: 12px;
-  }
-}
+</body>
+</html>
