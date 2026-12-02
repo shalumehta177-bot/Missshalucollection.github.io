@@ -69,3 +69,95 @@ document.addEventListener("DOMContentLoaded", () => {
     startSlideshow();
 
 });
+
+
+/* ==================================
+   MISS SHALU COLLECTION
+   ADMIN PANEL
+================================== */
+
+// TEMPORARY DEMO PASSWORD
+const ADMIN_PASSWORD = "Shalu@123";
+
+// OPEN ADMIN PANEL
+function openAdmin() {
+
+    const modal = document.getElementById("adminModal");
+
+    if (!modal) {
+        console.error("Admin modal not found!");
+        return;
+    }
+
+    modal.classList.add("open");
+}
+
+// CLOSE ADMIN PANEL
+function closeAdmin() {
+
+    document.getElementById("adminModal")
+        .classList.remove("open");
+}
+
+// ADMIN LOGIN
+function loginAdmin() {
+
+    const passwordInput =
+        document.getElementById("adminPassword");
+
+    const adminLogin =
+        document.getElementById("adminLogin");
+
+    const adminDashboard =
+        document.getElementById("adminDashboard");
+
+    if (!passwordInput || !adminLogin || !adminDashboard) {
+        console.error("Admin login elements not found!");
+        return;
+    }
+
+    const enteredPassword = passwordInput.value;
+
+    if (enteredPassword === ADMIN_PASSWORD) {
+
+        adminLogin.hidden = true;
+
+        adminDashboard.hidden = false;
+
+        passwordInput.value = "";
+
+        alert("Welcome to MISS SHALU COLLECTION Admin Panel!");
+
+    } else {
+
+        alert("Incorrect Admin Password! Please try again.");
+
+        passwordInput.value = "";
+
+        passwordInput.focus();
+    }
+}
+
+// ADMIN LOGOUT
+function logoutAdmin() {
+
+    const adminLogin =
+        document.getElementById("adminLogin");
+
+    const adminDashboard =
+        document.getElementById("adminDashboard");
+
+    const passwordInput =
+        document.getElementById("adminPassword");
+
+    adminDashboard.hidden = true;
+
+    adminLogin.hidden = false;
+
+    passwordInput.value = "";
+
+    alert("You have successfully logged out.");
+}
+
+console.log("MISS SHALU COLLECTION ADMIN PANEL LOADED");
+
