@@ -1,454 +1,289 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Miss Shalu Collection</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
-}
-
-body{
-background:#f5f6fa;
-}
-
-header{
-background:
-linear-gradient(
-90deg,
-#ffb6c1,
-#ffd966,
-#fff0f5
-);
-color:#6d214f;
-padding:15px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-color:white+pink;
-padding:15px 5%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-position:sticky;
-top:0;
-z-index:1000;
-}
-
-.logo{
-font-size:26px;
-font-weight:700;
-}
-
-.search-box{
-width:50%;
-}
-
-.search-box input{
-width:100%;
-padding:12px;
-border:none;
-border-radius:5px;
-}
-
-.cart{
-cursor:pointer;
-font-size:18px;
-}
-
-.hero{
-position:relative;
-padding:130px 20px;
-text-align:center;
-overflow:hidden;
-
-background:
-linear-gradient(
-135deg,
-#ffffff 0%,
-#ffe5ec 20%,
-#ffd6f5 45%,
-#e3f2fd 75%,
-#ffffff 100%
-);
-
-color:#8e2456;
-}
-
-.hero::before{
-content:"";
-position:absolute;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-
-width:450px;
-height:450px;
-
-bbackground:url('images/1795950622115.jpeg');
-background-repeat:no-repeat;
-background-position:center;
-background-size:contain;
-
-opacity:0.10;
-pointer-events:none;
-}
-
-.hero h1{
-font-size:76px;
-font-weight:700;
-letter-spacing:5px;
-color:#8a2045;
-margin-bottom:20px;
-text-shadow:0 2px 10px rgba(255,255,255,0.9);
-position:relative;
-z-index:2;
-}
-
-.hero p{
-font-size:24px;
-font-weight:500;
-color:#4e4e6a;
-position:relative;
-z-index:2;
-}
-
-.hero h1{
-font-size:48px;
-}
-
-.categories{
-padding:30px 5%;
-display:flex;
-gap:15px;
-flex-wrap:wrap;
-justify-content:center;
-}
-
-.category{
-background:white;
-padding:15px 25px;
-border-radius:30px;
-cursor:pointer;
-box-shadow:0 2px 8px rgba(0,0,0,0.1);
-}
-
-.products{
-padding:30px 5%;
-display:grid;
-grid-template-columns:
-repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
-}
-
-.product{
-background:white;
-border-radius:15px;
-overflow:hidden;
-box-shadow:0 5px 15px rgba(0,0,0,.1);
-transition:.3s;
-}
-
-.product:hover{
-transform:translateY(-5px);
-}
-
-.product img{
-width:100%;
-height:220px;
-object-fit:cover;
-}
-
-.product-content{
-padding:15px;
-}
-
-.product h3{
-font-size:18px;
-margin-bottom:10px;
-}
-
-.price{
-font-size:22px;
-font-weight:700;
-color:#e67e22;
-margin-bottom:10px;
-}
-
-button{
-background:#ff9900;
-border:none;
-padding:12px;
-width:100%;
-border-radius:6px;
-color:white;
-font-size:16px;
-cursor:pointer;
-}
-
-button:hover{
-background:#e68a00;
-}
-
-.cart-panel{
-position:fixed;
-right:20px;
-bottom:20px;
-background:white;
-width:330px;
-max-height:500px;
-overflow:auto;
-padding:20px;
-border-radius:15px;
-box-shadow:0 5px 20px rgba(0,0,0,.2);
-}
-
-.cart-title{
-font-size:22px;
-font-weight:700;
-margin-bottom:10px;
-}
-
-.cart-item{
-margin-bottom:12px;
-display:flex;
-justify-content:space-between;
-}
-
-.total{
-font-size:22px;
-font-weight:bold;
-margin-top:15px;
-}
-
-.whatsapp-btn{
-display:block;
-background:#25d366;
-text-align:center;
-padding:12px;
-margin-top:15px;
-border-radius:8px;
-color:white;
-text-decoration:none;
-font-weight:bold;
-}
-
-footer{
-background:#131921;
-color:white;
-padding:30px;
-text-align:center;
-margin-top:30px;
-}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f2ed">
+  <title>Elegance | Women's Fashion</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>
+  <!-- Announcement -->
+  <div class="announcement">
+    ✨ Discover your style | New Collection Available ✨
+  </div>
 
-<div class="logo">🌸 Miss Shalu Collection (SR)</div>
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#" class="logo">ELEGANCE<span>.</span></a>
 
-<div class="search-box">
-<input type="text" id="searchInput" placeholder="Search Products...">
-</div>
+    <nav id="navigation">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Collection</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-<div class="cart">
-🛒 Cart (<span id="cartCount">0</span>)
-</div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </header>
 
-</header>
+  <!-- Hero Slideshow -->
+  <section class="hero" id="home">
 
-<section class="hero">
+    <div class="slides" id="slides">
 
-<h1>MISSSHALU</h1>
+      <div class="slide active"
+        style="background-image:url('images/banner1.jpg')">
+        <div class="hero-text">
+          <p>THE ART OF FASHION</p>
+          <h1>Elegance in<br>Every Detail</h1>
+          <h3>Discover a collection made for you.</h3>
+          <a href="#products" class="primary-btn">EXPLORE COLLECTION</a>
+        </div>
+      </div>
 
-<p>
-|| हर पहनावा में भारतीय संस्कृति ||
-</p>
+      <div class="slide"
+        style="background-image:url('images/banner2.jpg')">
+        <div class="hero-text">
+          <p>NEW SEASON COLLECTION</p>
+          <h1>Beautifully<br>Traditional</h1>
+          <h3>Celebrate every moment in style.</h3>
+          <a href="#products" class="primary-btn">SHOP NOW</a>
+        </div>
+      </div>
 
-</section>
+      <div class="slide"
+        style="background-image:url('images/banner3.jpg')">
+        <div class="hero-text">
+          <p>YOUR STYLE, YOUR STORY</p>
+          <h1>Modern Looks<br>Timeless Beauty</h1>
+          <h3>Find your favourite fashion today.</h3>
+          <a href="#products" class="primary-btn">VIEW COLLECTION</a>
+        </div>
+      </div>
 
+    </div>
 
-<div class="categories">
-<div class="category">Sarees</div>
-<div class="category">Kurtis</div>
-<div class="category">Lehengas</div>
-<div class="category">Western Wear</div>
-<div class="category">Accessories</div>
-</div>
+    <!-- Navigation buttons -->
+    <button class="slide-arrow previous" onclick="changeSlide(-1)"
+      aria-label="Previous slide">❮</button>
 
-<section class="products" id="products">
+    <button class="slide-arrow next" onclick="changeSlide(1)"
+      aria-label="Next slide">❯</button>
 
-</section>
+    <!-- Navigation dots -->
+    <div class="slide-dots" id="slideDots">
+      <button class="slide-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+      <button class="slide-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+      <button class="slide-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+    </div>
 
-<div class="cart-panel">
+  </section>
 
-<div class="cart-title">Shopping Cart</div>
+  <!-- Categories -->
+  <section class="section" id="categories">
+    <div class="heading">
+      <p>FIND YOUR FAVOURITE</p>
+      <h2>Explore Categories</h2>
+    </div>
 
-<div id="cartItems"></div>
+    <div class="category-list">
+      <button onclick="filterCategory('All')">All Products</button>
+      <button onclick="filterCategory('Sarees')">Sarees</button>
+      <button onclick="filterCategory('Kurtis')">Kurtis</button>
+      <button onclick="filterCategory('Dresses')">Dresses</button>
+      <button onclick="filterCategory('Western Wear')">Western Wear</button>
+      <button onclick="filterCategory('Co-ord Sets')">Co-ord Sets</button>
+    </div>
+  </section>
 
-<div class="total">
-Total: ₹<span id="cartTotal">0</span>
-</div>
+  <!-- Products -->
+  <section class="section products-section" id="products">
 
-<a class="whatsapp-btn"
-id="whatsappBtn"
-target="_blank">
-Order on WhatsApp
-</a>
+    <div class="heading">
+      <p>CURATED FOR YOU</p>
+      <h2 id="productHeading">Our Latest Collection</h2>
+    </div>
 
-</div>
+    <div class="product-grid" id="productGrid"></div>
 
-<footer>
-© 2026 Miss Shalu Collection. All Rights Reserved.
-</footer>
+  </section>
 
-<script>
+  <!-- Product Details Popup -->
+  <div class="modal" id="productModal">
 
-let cart=[];
-let total=0;
+    <div class="modal-content">
 
-function addToCart(name,price){
+      <button class="close-modal" onclick="closeProduct()">×</button>
 
-cart.push({name,price});
-total+=price;
+      <div class="gallery">
+        <img id="mainImage" src="" alt="Product photograph">
 
-document.getElementById('cartCount').innerText=cart.length;
-document.getElementById('cartTotal').innerText=total;
+        <div class="gallery-thumbnails" id="galleryThumbnails"></div>
+      </div>
 
-renderCart();
-}
+      <div class="product-details">
 
-function renderCart(){
+        <p class="eyebrow" id="detailCategory"></p>
+        <h2 id="detailName"></h2>
+        <h3 id="detailPrice"></h3>
 
-let html='';
+        <p id="detailDescription"></p>
 
-cart.forEach(item=>{
-html+=`
-<div class="cart-item">
-<span>${item.name}</span>
-<span>₹${item.price}</span>
-</div>
-`;
-});
+        <label>Choose Colour</label>
+        <div id="colourOptions" class="options"></div>
 
-document.getElementById('cartItems').innerHTML=html;
+        <label>Choose Size</label>
+        <div id="sizeOptions" class="options"></div>
 
-let message="Hello, I want to order:%0A";
+        <p class="selection-info" id="selectionInfo"></p>
 
-cart.forEach(item=>{
-message += item.name+" - ₹"+item.price+"%0A";
-});
+        <label>Quantity</label>
+        <div class="quantity-control">
+          <button onclick="changeQuantity(-1)">−</button>
+          <span id="quantity">1</span>
+          <button onclick="changeQuantity(1)">+</button>
+        </div>
 
-message += "%0ATotal ₹"+total;
+        <button class="order-btn" onclick="orderWhatsApp()">
+          💚 ORDER ON WHATSAPP
+        </button>
 
-document.getElementById('whatsappBtn').href=
-"https://wa.me/+919693683864?text="+message;
-
-}
-
-document.getElementById('searchInput')
-.addEventListener('keyup', function(){
-
-let value=this.value.toLowerCase();
-
-let products=
-document.querySelectorAll('.product');
-
-products.forEach(product=>{
-
-let name=
-product.querySelector('h3')
-.textContent.toLowerCase();
-
-if(name.includes(value)){
-product.style.display='block';
-}else{
-product.style.display='none';
-}
-
-});
-
-});
-
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-
-import {
-  getFirestore,
-  collection,
-  getDocs
-} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyDdadI3QK41eQ6NtBFxY4B1x9neRW0qXyk",
-  authDomain: "missshalucollection-c721a.firebaseapp.com",
-  projectId: "missshalucollection-c721a",
-  storageBucket: "missshalucollection-c721a.firebasestorage.app",
-  messagingSenderId: "356688223416",
-  appId: "1:356688223416:web:9644a82d63ebf6d4ab284d",
-  measurementId: "G-S28YMHD2F9"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-async function loadProducts() {
-
-  const querySnapshot =
-  await getDocs(collection(db,"products"));
-
-  let html = "";
-
-  querySnapshot.forEach((doc)=>{
-
-    const p = doc.data();
-
-    html += `
-
-      <div class="product">
-
-        <img src="${p.image}" alt="${p.Name}">
-
-        <div class="product-content">
-
-          <h3>${p.Name}</h3>
-
-          <div class="price">
-          ₹${p.Price}
-          </div>
-
-          <p>${p.description}</p>
-
-          <button>
-          View Product
-          </button>
-
+        <div class="social-share">
+          <button onclick="shareFacebook()">Facebook</button>
+          <button onclick="shareInstagram()">Instagram</button>
+          <button onclick="shareWhatsApp()">WhatsApp Share</button>
         </div>
 
       </div>
+    </div>
+  </div>
 
-    `;
-  });
+  <!-- Customer Reviews -->
+  <section class="section reviews-section" id="reviews">
 
-  document.getElementById("products").innerHTML = html;
-}
+    <div class="heading">
+      <p>YOUR EXPERIENCE MATTERS</p>
+      <h2>Customer Love ❤️</h2>
+    </div>
 
-loadProducts().catch(error => {
-  console.error("Firestore Error:", error);
-});
+    <form id="reviewForm" class="review-form">
 
-</script>
+      <input id="reviewName" placeholder="Your name" required>
+
+      <div class="emoji-list">
+        <button type="button" onclick="selectEmoji('😍')">😍</button>
+        <button type="button" onclick="selectEmoji('❤️')">❤️</button>
+        <button type="button" onclick="selectEmoji('😊')">😊</button>
+        <button type="button" onclick="selectEmoji('🥰')">🥰</button>
+        <button type="button" onclick="selectEmoji('👍')">👍</button>
+      </div>
+
+      <textarea id="reviewText"
+        placeholder="Write your experience..."
+        required></textarea>
+
+      <button class="primary-btn" type="submit">SUBMIT FEEDBACK</button>
+    </form>
+
+    <div id="reviewList" class="review-list"></div>
+
+  </section>
+
+  <!-- Contact -->
+  <footer id="contact">
+
+    <h2>ELEGANCE<span>.</span></h2>
+
+    <p>Fashion that makes you feel beautiful.</p>
+
+    <div class="footer-links">
+      <a href="#" onclick="shareInstagram()">Instagram</a>
+      <a href="#" onclick="shareFacebook()">Facebook</a>
+      <a href="#" onclick="contactWhatsApp()">WhatsApp</a>
+    </div>
+
+    <p class="copyright">© 2026 Elegance Fashion. All rights reserved.</p>
+
+  </footer>
+
+  <!-- Admin -->
+  <button class="admin-float" onclick="openAdmin()">⚙ Admin</button>
+
+  <div class="modal" id="adminModal">
+    <div class="admin-content">
+
+      <button class="close-modal" onclick="closeAdmin()">×</button>
+
+      <h2>Store Management</h2>
+
+      <div id="adminLogin">
+        <p>Admin Login</p>
+        <input type="password" id="adminPassword"
+          placeholder="Enter password">
+        <button class="primary-btn" onclick="loginAdmin()">LOGIN</button>
+      </div>
+
+      <div id="adminDashboard" hidden>
+
+        <h3>Add New Product</h3>
+
+        <form id="productForm">
+
+          <input id="newName" placeholder="Product name" required>
+
+          <input id="newPrice" type="number"
+            placeholder="Product price" min="0" required>
+
+          <select id="newCategory">
+            <option>Sarees</option>
+            <option>Kurtis</option>
+            <option>Dresses</option>
+            <option>Western Wear</option>
+            <option>Co-ord Sets</option>
+          </select>
+
+          <input id="newColours"
+            placeholder="Colours: Pink, Black, Blue" required>
+
+          <input id="newSizes"
+            placeholder="Sizes: S, M, L, XL" required>
+
+          <textarea id="newDescription"
+            placeholder="Product description"></textarea>
+
+          <label>Upload product images (front, back, side)</label>
+          <input id="newImages" type="file"
+            accept="image/*" multiple required>
+
+          <button type="submit" class="primary-btn">ADD PRODUCT</button>
+
+        </form>
+
+        <h3>Manage Products</h3>
+        <div id="adminProductList"></div>
+
+        <button class="secondary-btn" onclick="exportProducts()">
+          DOWNLOAD PRODUCT BACKUP
+        </button>
+
+        <button class="secondary-btn" onclick="exportReviews()">
+          DOWNLOAD CUSTOMER REVIEWS
+        </button>
+
+        <button class="secondary-btn" onclick="logoutAdmin()">
+          LOG OUT
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 
 </body>
 </html>
