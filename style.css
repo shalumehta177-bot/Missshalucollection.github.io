@@ -778,3 +778,50 @@ footer p {
     padding: 20px;
   }
 }
+
+
+/* ADMIN PRODUCT MANAGEMENT */
+
+.admin-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.admin-product img {
+    width: 65px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.admin-product div {
+    flex: 1;
+    min-width: 120px;
+}
+
+.admin-product p {
+    margin: 5px 0;
+}
+
+.admin-product button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.admin-product button:first-of-type {
+    background: #287a50;
+}
+
+.admin-product button:last-of-type {
+    background: #c0392b;
+}
