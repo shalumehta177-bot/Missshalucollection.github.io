@@ -715,3 +715,327 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 console.log("MISS SHALU PRODUCT MANAGEMENT LOADED");
+
+
+/* =========================================
+   MISS SHALU COLLECTION
+   PRODUCT DETAILS & SHOPPING SYSTEM
+========================================= */
+
+// CURRENT PRODUCT
+let selectedProduct = null;
+
+// CUSTOMER SELECTIONS
+let selectedColour = "";
+let selectedSize = "";
+let selectedQuantity = 1;
+let selectedImageIndex = 0;
+
+
+// OPEN PRODUCT DETAILS
+function openProduct(productId) {
+
+    selectedProduct = products.find(
+        p => String(p.id) === String(productId)
+    );
+
+    if (!selectedProduct) {
+        alert("Product not found!");
+        return;
+    }
+
+    selectedColour = "";
+    selectedSize = "";
+    selectedQuantity = 1;
+    selectedImageIndex = 0;
+
+    const modal = document.getElementById("productModal");
+
+    if (!modal) {
+        console.error("Product modal not found!");
+        return;
+    }
+
+    // PRODUCT INFORMATION
+    document.getElementById("detailCategory").textContent =
+        selectedProduct.category;
+
+    document.getElementById("detailName").textContent =
+        selectedProduct.name;
+
+    document.getElementById("detailPrice").textContent =
+        "₹" + selectedProduct.price;
+
+    document.getElementById("detailDescription").textContent =
+        selectedProduct.description || "";
+
+    document.getElementById("quantity").textContent = "1";
+
+    // MAIN IMAGE
+    const mainImage = document.getElementById("mainImage");
+
+    mainImage.src = selectedProduct.images[0];
+    mainImage.alt = selectedProduct.name;
+
+    // IMAGE THUMBNAILS
+    const thumbnails =
+        document.getElementById("galleryThumbnails");
+
+    thumbnails.replaceChildren();
+
+    selectedProduct.images.forEach((image, index) => {
+
+        const thumbnail = document.createElement("img");
+
+        thumbnail.src = image;
+        thumbnail.alt = "Product image " + (index + 1);
+
+        thumbnail.className =
+            index === 0 ? "active-thumbnail" : "";
+
+        thumbnail.addEventListener("click", () => {
+            changeProductImage(index);
+        });
+
+        thumbnails.appendChild(thumbnail);
+    });
+
+    // COLOUR OPTIONS
+    const colourContainer =
+        document.getElementById("colourOptions");
+
+    colourContainer.replaceChildren();
+
+    selectedProduct.colours.forEach(colour => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = colour;
+        button.className = "option-btn";
+
+        button.addEventListener("click", () => {
+            selectColour(colour);
+        });
+
+        colourContainer.appendChild(button);
+    });
+
+    // SIZE OPTIONS
+    const sizeContainer =
+        document.getElementById("sizeOptions");
+
+    sizeContainer.replaceChildren();
+
+    selectedProduct.sizes.forEach(size => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = size;
+        button.className = "option-btn";
+
+        button.addEventListener("click", () => {
+            selectSize(size);
+        });
+
+        sizeContainer.appendChild(button);
+    });
+
+    updateSelectionInfo();
+
+    modal.classList.add("open");
+}
+
+
+// CLOSE PRODUCT DETAILS
+function closeProduct() {
+
+    document.getElementById("productModal")
+        .classList.remove("open");
+
+    selectedProduct = null;
+}
+
+
+// CHANGE MAIN PRODUCT IMAGE
+function changeProductImage(index) {
+
+    if (!selectedProduct) return;
+
+    if (
+        index < 0 ||
+        index >= selectedProduct.images.length
+    ) return;
+
+    selectedImageIndex = index;
+
+    document.getElementById("mainImage").src =
+        selectedProduct.images[index];
+
+    const thumbnails =
+        document.querySelectorAll("#galleryThumbnails img");
+
+    thumbnails.forEach((thumbnail, i) => {
+
+        thumbnail.classList.toggle(
+            "active-thumbnail",
+            i === index
+        );
+
+    });
+}
+
+
+// SELECT COLOUR
+function selectColour(colour) {
+
+    selectedColour = colour;
+
+    document.querySelectorAll(
+        "#colourOptions .option-btn"
+    ).forEach(button => {
+
+        button.classList.toggle(
+            "selected",
+            button.textContent === colour
+        );
+
+    });
+
+    updateSelectionInfo();
+}
+
+
+// SELECT SIZE
+function selectSize(size) {
+
+    selectedSize = size;
+
+    document.querySelectorAll(
+        "#sizeOptions .option-btn"
+    ).forEach(button => {
+
+        button.classList.toggle(
+            "selected",
+            button.textContent === size
+        );
+
+    });
+
+    updateSelectionInfo();
+}
+
+
+// UPDATE CUSTOMER SELECTION
+function updateSelectionInfo() {
+
+    const info = document.getElementById("selectionInfo");
+
+    if (!info) return;
+
+    info.textContent =
+        "Colour: " + (selectedColour || "Not selected") +
+        " | Size: " + (selectedSize || "Not selected");
+}
+
+
+// CHANGE QUANTITY
+function changeQuantity(amount) {
+
+    selectedQuantity = Math.max(
+        1,
+        selectedQuantity + amount
+    );
+
+    document.getElementById("quantity").textContent =
+        selectedQuantity;
+}
+
+
+// WHATSAPP BUSINESS NUMBER
+// REPLACE WITH YOUR REAL NUMBER
+const WHATSAPP_NUMBER = "919155315557";
+
+
+// ORDER PRODUCT ON WHATSAPP
+function orderWhatsApp() {
+
+    if (!selectedProduct) {
+        alert("Please select a product!");
+        return;
+    }
+
+    if (!selectedColour || !selectedSize) {
+
+        alert("Please select both colour and size.");
+
+        return;
+    }
+
+    const total =
+        selectedProduct.price * selectedQuantity;
+
+    const message =
+        "Hello MISS SHALU COLLECTION!\n\n" +
+        "I would like to order:\n\n" +
+        "Product: " + selectedProduct.name + "\n" +
+        "Price: ₹" + selectedProduct.price + "\n" +
+        "Colour: " + selectedColour + "\n" +
+        "Size: " + selectedSize + "\n" +
+        "Quantity: " + selectedQuantity + "\n" +
+        "Total: ₹" + total + "\n\n" +
+        "Please confirm my order.";
+
+    const url =
+        "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+
+// FACEBOOK SHARE
+function shareFacebook() {
+
+    if (!selectedProduct) return;
+
+    const pageURL = window.location.href;
+
+    const url =
+        "https://www.facebook.com/sharer/sharer.php?u=" +
+        encodeURIComponent(pageURL);
+
+    window.open(url, "_blank");
+}
+
+
+// WHATSAPP SHARE
+function shareWhatsApp() {
+
+    if (!selectedProduct) return;
+
+    const message =
+        "Check out " + selectedProduct.name +
+        " at MISS SHALU COLLECTION!\n" +
+        "Price: ₹" + selectedProduct.price +
+        "\n" + window.location.href;
+
+    const url =
+        "https://wa.me/?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+
+// INSTAGRAM SHARE
+function shareInstagram() {
+
+    window.open(
+        "https://www.instagram.com/",
+        "_blank"
+    );
+}
+
+console.log("PRODUCT SHOPPING SYSTEM LOADED");
