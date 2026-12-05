@@ -295,7 +295,227 @@ function renderProducts() {
     });
 }
 
-// DISPLAY PRODUCTS IN ADMIN PANEL
+
+/* =========================================
+   ADMIN PRODUCT MANAGEMENT
+   EDIT AND DELETE PRODUCTS
+========================================= */
+
+function editProduct(productId) {
+
+    const product = products.find(
+        p => p.id === productId
+    );
+
+    if (!product) {
+        alert("Product not found!");
+        return;
+    }
+
+    // EDIT PRODUCT NAME
+    const name = prompt(
+        "Enter Product Name:",
+        product.name
+    );
+
+    if (name === null) return;
+
+    // EDIT PRICE
+    const price = prompt(
+        "Enter Product Price:",
+        product.price
+    );
+
+    if (price === null) return;
+
+    // EDIT CATEGORY
+    const category = prompt(
+        "Enter Product Category:",
+        product.category
+    );
+
+    if (category === null) return;
+
+    // EDIT COLOURS
+    const colours = prompt(
+        "Enter Colours separated by commas:",
+        product.colours.join(", ")
+    );
+
+    if (colours === null) return;
+
+    // EDIT SIZES
+    const sizes = prompt(
+        "Enter Sizes separated by commas:",
+        product.sizes.join(", ")
+    );
+
+    if (sizes === null) return;
+
+    // EDIT DESCRIPTION
+    const description = prompt(
+        "Enter Product Description:",
+        product.description
+    );
+
+    if (description === null) return;
+
+    const updatedPrice = Number(price);
+
+    if (
+        !name.trim() ||
+        !Number.isFinite(updatedPrice) ||
+        updatedPrice < 0 ||
+        !colours.trim() ||
+        !sizes.trim()
+    ) {
+        alert("Please enter valid product information.");
+        return;
+    }
+
+    // KEEP OLD DATA FOR ROLLBACK
+    const oldProduct = { ...product };
+
+    product.name = name.trim();
+    product.price = updatedPrice;
+    product.category = category.trim();
+
+    product.colours = colours
+        .split(",")
+        .map(value => value.trim())
+        .filter(Boolean);
+
+    product.sizes = sizes
+        .split(",")
+        .map(value => value.trim())
+        .filter(Boolean);
+
+    product.description = description.trim();
+
+    // SAVE UPDATED PRODUCT
+    if (!saveProducts()) {
+        Object.assign(product, oldProduct);
+        return;
+    }
+
+    renderProducts();
+    renderAdminProducts();
+
+    alert("Product updated successfully!");
+}
+
+
+
+/* =========================================
+   ADMIN PRODUCT MANAGEMENT
+   EDIT AND DELETE PRODUCTS
+========================================= */
+
+function editProduct(productId) {
+
+    const product = products.find(
+        p => p.id === productId
+    );
+
+    if (!product) {
+        alert("Product not found!");
+        return;
+    }
+
+    // EDIT PRODUCT NAME
+    const name = prompt(
+        "Enter Product Name:",
+        product.name
+    );
+
+    if (name === null) return;
+
+    // EDIT PRICE
+    const price = prompt(
+        "Enter Product Price:",
+        product.price
+    );
+
+    if (price === null) return;
+
+    // EDIT CATEGORY
+    const category = prompt(
+        "Enter Product Category:",
+        product.category
+    );
+
+    if (category === null) return;
+
+    // EDIT COLOURS
+    const colours = prompt(
+        "Enter Colours separated by commas:",
+        product.colours.join(", ")
+    );
+
+    if (colours === null) return;
+
+    // EDIT SIZES
+    const sizes = prompt(
+        "Enter Sizes separated by commas:",
+        product.sizes.join(", ")
+    );
+
+    if (sizes === null) return;
+
+    // EDIT DESCRIPTION
+    const description = prompt(
+        "Enter Product Description:",
+        product.description
+    );
+
+    if (description === null) return;
+
+    const updatedPrice = Number(price);
+
+    if (
+        !name.trim() ||
+        !Number.isFinite(updatedPrice) ||
+        updatedPrice < 0 ||
+        !colours.trim() ||
+        !sizes.trim()
+    ) {
+        alert("Please enter valid product information.");
+        return;
+    }
+
+    // KEEP OLD DATA FOR ROLLBACK
+    const oldProduct = { ...product };
+
+    product.name = name.trim();
+    product.price = updatedPrice;
+    product.category = category.trim();
+
+    product.colours = colours
+        .split(",")
+        .map(value => value.trim())
+        .filter(Boolean);
+
+    product.sizes = sizes
+        .split(",")
+        .map(value => value.trim())
+        .filter(Boolean);
+
+    product.description = description.trim();
+
+    // SAVE UPDATED PRODUCT
+    if (!saveProducts()) {
+        Object.assign(product, oldProduct);
+        return;
+    }
+
+    renderProducts();
+    renderAdminProducts();
+
+    alert("Product updated successfully!");
+}
+
+
+// DISPLAY ADMIN PRODUCTS
 function renderAdminProducts() {
 
     const list = document.getElementById("adminProductList");
@@ -326,31 +546,52 @@ function renderAdminProducts() {
         const price = document.createElement("p");
         price.textContent = "₹" + product.price;
 
-        details.append(name, price);
+        const category = document.createElement("p");
+        category.textContent = product.category;
 
+        details.append(name, price, category);
+
+        // EDIT BUTTON
+        const edit = document.createElement("button");
+        edit.textContent = "EDIT";
+
+        edit.addEventListener("click", () => {
+            editProduct(product.id);
+        });
+
+        // DELETE BUTTON
         const remove = document.createElement("button");
         remove.textContent = "DELETE";
 
         remove.addEventListener("click", () => {
 
             const confirmed = confirm(
-                "Delete " + product.name + "?"
+                "Are you sure you want to delete " +
+                product.name + "?"
             );
 
             if (!confirmed) return;
+
+            const oldProducts = [...products];
 
             products = products.filter(
                 p => p.id !== product.id
             );
 
             if (saveProducts()) {
+
                 renderProducts();
                 renderAdminProducts();
+
                 alert("Product deleted successfully!");
+
+            } else {
+
+                products = oldProducts;
             }
         });
 
-        item.append(img, details, remove);
+        item.append(img, details, edit, remove);
 
         list.appendChild(item);
     });
