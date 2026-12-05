@@ -667,25 +667,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 files.map(readProductImage)
             );
 
-            const newProduct = {
+           const newProduct = {
 
-                id: Date.now().toString(),
+    id: Date.now().toString(),
 
-                name: name,
+    name: name,
 
-                price: price,
+    price: price,
 
-                category: category,
+    discount: Math.min(100, Math.max(0, Number(document.getElementById("newDiscount").value) || 0)),
 
-                colours: colours,
+    category: category,
 
-                sizes: sizes,
+    colours: colours,
 
-                description: description,
+    sizes: sizes,
 
-                images: imageData
+    description: description,
 
-            };
+    images: imageData
+
+};
 
             products.push(newProduct);
 
@@ -696,11 +698,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             renderProducts();
 
-            renderAdminProducts();
+renderAdminProducts();
 
-            productForm.reset();
+productForm.reset();
 
-            alert("Product added successfully!");
+document.getElementById("newDiscount").value = 0;
+
+alert("Product added successfully!");
 
         } catch (error) {
 
@@ -1039,3 +1043,25 @@ function shareInstagram() {
 }
 
 console.log("PRODUCT SHOPPING SYSTEM LOADED");
+
+function getDiscountedPrice(product) {
+    const price = Number(product.price) || 0;
+    const discount = Math.min(100, Math.max(0, Number(product.discount) || 0));
+
+    return Math.round(price - (price * discount / 100));
+}
+
+function getProductPriceHTML(product) {
+    const discount = Number(product.discount) || 0;
+    const finalPrice = getDiscountedPrice(product);
+
+    if (discount > 0) {
+        return `
+            <span class="original-price">₹${product.price}</span>
+            <span class="discounted-price">₹${finalPrice}</span>
+            <span class="discount-badge">${discount}% OFF</span>
+        `;
+    }
+
+    return `<span class="discounted-price">₹${product.price}</span>`;
+}
